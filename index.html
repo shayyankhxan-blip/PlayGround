@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f6b6c8">
+<title>SAKURA RUN — Fuji pass</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+:root{color-scheme:dark;--ink:#182739;--pink:#ff8ba6;--cream:#fff7ee;--glass:rgba(22,35,51,.72)}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#eeb7c4;font-family:Outfit,system-ui,sans-serif;color:var(--cream);touch-action:none}button{font:inherit;color:inherit}#game{display:block;width:100vw;height:100dvh;background:#f3c6ce}
+.hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,3vw,34px);padding-bottom:calc(clamp(16px,3vw,34px) + env(safe-area-inset-bottom))}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between}.brand{display:flex;gap:12px;align-items:center;text-shadow:0 2px 15px #47293c44}.brand-mark{width:38px;height:38px;border:1px solid #fff9;border-radius:50%;display:grid;place-items:center;font-size:19px;background:#fff2;backdrop-filter:blur(8px)}.brand-name{font-weight:900;letter-spacing:.13em;font-size:13px}.brand-sub{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.16em;opacity:.72;margin-top:3px}.hud-right{display:flex;gap:9px;align-items:flex-start}.stat{min-width:94px;padding:10px 14px 9px;border-radius:12px;background:var(--glass);border:1px solid #ffffff27;backdrop-filter:blur(12px);box-shadow:0 8px 26px #16233418}.stat-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;opacity:.62}.stat-value{font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.03em}.stat-unit{font-size:10px;font-weight:600;opacity:.7;margin-left:4px;letter-spacing:.04em}.sound-btn{pointer-events:auto;border:1px solid #ffffff38;background:var(--glass);backdrop-filter:blur(12px);width:38px;height:38px;border-radius:11px;cursor:pointer;font-size:16px}
+.bottomline{display:flex;justify-content:space-between;align-items:end;gap:20px}.location{display:flex;align-items:center;gap:10px;text-shadow:0 2px 12px #25354d55}.location-pin{width:29px;height:29px;border:1px solid #ffffff8a;border-radius:50%;display:grid;place-items:center;font-size:13px;background:#fff2}.location-title{font-size:12px;font-weight:700;letter-spacing:.1em}.location-sub{font-family:'DM Mono',monospace;font-size:9px;opacity:.75;margin-top:4px;letter-spacing:.08em}.controls-hint{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.06em;opacity:.76;text-align:right}.key{display:inline-block;padding:5px 7px;border:1px solid #fff8;border-radius:5px;margin:0 2px;background:#ffffff20;font-size:9px}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,#26394b16,#26394b28);transition:opacity .4s,visibility .4s}.overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}.panel{width:min(510px,calc(100vw - 34px));text-align:center;padding:clamp(25px,5vw,45px);border:1px solid #ffffff63;border-radius:25px;background:linear-gradient(145deg,#fff8f1eb,#fff0e6d9);color:var(--ink);box-shadow:0 24px 80px #49304635;backdrop-filter:blur(18px);position:relative;overflow:hidden}.panel:before{content:'';position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#f783a4,#f8c5a5,#f783a4)}.eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#bb627b;font-weight:500}.panel h1{font-size:clamp(38px,8vw,66px);line-height:.92;letter-spacing:-.065em;margin:15px 0 12px;font-weight:900}.panel h1 span{color:#e57895}.panel p{font-size:14px;line-height:1.6;color:#576374;margin:0 auto 23px;max-width:370px}.feature-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 25px}.chip{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.06em;color:#536072;background:#26364b0b;padding:8px 10px;border:1px solid #26364b12;border-radius:99px}.primary{border:0;border-radius:12px;padding:15px 30px;background:linear-gradient(100deg,#e97896,#f39d9e);color:white;font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;box-shadow:0 8px 22px #d779913b;cursor:pointer;transition:transform .18s,filter .18s}.primary:hover{transform:translateY(-2px);filter:saturate(1.12)}.fineprint{font-size:10px;color:#818995;margin-top:15px!important;margin-bottom:0!important;font-family:'DM Mono',monospace}.result{font-size:13px;color:#647080;margin-bottom:20px}.touch-controls{position:absolute;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));display:none;justify-content:space-between;padding:0 25px;pointer-events:none}.touch-group{display:flex;gap:12px}.touch-btn{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:1px solid #ffffff78;background:#17283b65;backdrop-filter:blur(8px);font-size:25px;box-shadow:0 5px 20px #1115;user-select:none;-webkit-user-select:none}.touch-btn:active,.touch-btn.down{background:#e87898b8;transform:scale(.94)}.flash{position:absolute;inset:0;background:#ffb4be;opacity:0;pointer-events:none}.flash.hit{animation:hit .35s ease-out}@keyframes hit{0%{opacity:.42}100%{opacity:0}}
+@media (pointer:coarse),(max-width:760px){.touch-controls{display:flex}.controls-hint{display:none}.stat{min-width:76px;padding:9px 10px}.stat-value{font-size:18px}.stat-label{font-size:8px}.brand-mark{width:34px;height:34px}.brand-name{font-size:11px}.brand-sub{font-size:8px}.hud{padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}.bottomline{align-items:flex-end}}
+@media(max-height:500px){.panel{padding:20px}.panel h1{font-size:38px;margin:8px 0}.panel p{font-size:12px;margin-bottom:12px}.feature-row{margin-bottom:13px}.fineprint{margin-top:8px!important}.touch-controls{bottom:42px}}
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Sakura Run racing game"></canvas>
+<div class="hud">
+  <div class="topbar">
+    <div class="brand"><div class="brand-mark">🌸</div><div><div class="brand-name">SAKURA RUN</div><div class="brand-sub">FUJI PASS · JAPAN</div></div></div>
+    <div class="hud-right">
+      <div class="stat"><div class="stat-label">SPEED</div><div class="stat-value"><span id="speed">000</span><span class="stat-unit">KM/H</span></div></div>
+      <div class="stat"><div class="stat-label">DISTANCE</div><div class="stat-value"><span id="distance">0.0</span><span class="stat-unit">KM</span></div></div>
+      <button class="sound-btn" id="sound" aria-label="Toggle sound">♫</button>
+    </div>
+  </div>
+  <div class="bottomline"><div class="location"><div class="location-pin">⛩</div><div><div class="location-title">HAKONE SKYWAY</div><div class="location-sub">SPRING BLOOM · 08:42 AM</div></div></div><div class="controls-hint"><span class="key">←</span><span class="key">→</span> STEER &nbsp; <span class="key">↑</span> ACCELERATE &nbsp; <span class="key">↓</span> BRAKE</div></div>
+</div>
+<div class="touch-controls"><div class="touch-group"><button class="touch-btn" data-key="left" aria-label="Steer left">‹</button><button class="touch-btn" data-key="right" aria-label="Steer right">›</button></div><div class="touch-group"><button class="touch-btn" data-key="brake" aria-label="Brake">−</button><button class="touch-btn" data-key="gas" aria-label="Accelerate">＋</button></div></div>
+<div class="flash" id="flash"></div>
+<div class="overlay" id="overlay"><section class="panel"><div class="eyebrow" id="eyebrow">A springtime drive</div><h1 id="title">SAKURA<br><span>RUN</span></h1><p id="description">The mountain is calling. Chase the sunrise through a ribbon of cherry blossoms, with Mount Fuji on the horizon.</p><div class="feature-row" id="features"><span class="chip">✿ &nbsp; BLOOMING HIGHWAY</span><span class="chip">◈ &nbsp; DODGE THE TRAFFIC</span><span class="chip">⌁ &nbsp; ENDLESS DRIVE</span></div><button class="primary" id="start">START YOUR DRIVE&nbsp; →</button><p class="fineprint" id="fineprint">ARROWS / WASD TO DRIVE · AVOID CARS · FIND YOUR FLOW</p></section></div>
+<script>
+(()=>{
+'use strict';
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d',{alpha:false});
+const $=id=>document.getElementById(id);
+let W=0,H=0,DPR=1,horizon=0,mode='menu',last=0,world=0,player=0,speed=0,score=0,elapsed=0,traffic=[],particles=[],shake=0,mute=false,audio=null;
+const keys={left:false,right:false,gas:false,brake:false};
+const rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR,0,0,DPR,0,0);horizon=H*.37}
+addEventListener('resize',resize,{passive:true});resize();
+function curveAt(d){return Math.sin((world+d)*.00058)*.095+Math.sin((world+d)*.00113+.7)*.035}
+function roadPoint(u){const depth=1-u,y=horizon+(H-horizon)*Math.pow(u,1.56);const center=W*.5+curveAt(depth*980)*W*.72;const half=14+Math.pow(u,1.23)*W*.43;return{x:center,y,half}}
+function polygon(points,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);ctx.closePath();ctx.fill()}
+function line(x1,y1,x2,y2,color,width=1){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function drawMountain(cx,baseY,scale){ctx.save();ctx.translate(cx,baseY);ctx.scale(scale,scale);
+// distant mountain silhouette
+const g=ctx.createLinearGradient(0,-390,0,0);g.addColorStop(0,'#8394a7');g.addColorStop(.58,'#9b9ba8');g.addColorStop(1,'#c38e9c');
+ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-360,0);ctx.bezierCurveTo(-250,-70,-190,-180,0,-410);ctx.bezierCurveTo(150,-250,216,-87,355,0);ctx.closePath();ctx.fill();
+// snow cap
+const snow=ctx.createLinearGradient(0,-400,0,-170);snow.addColorStop(0,'#fffaf0');snow.addColorStop(.75,'#eef2ed');snow.addColorStop(1,'#d6dbe0');ctx.fillStyle=snow;ctx.beginPath();ctx.moveTo(-109,-278);ctx.lineTo(-45,-359);ctx.lineTo(0,-410);ctx.lineTo(37,-365);ctx.lineTo(104,-294);ctx.lineTo(73,-306);ctx.lineTo(42,-279);ctx.lineTo(12,-299);ctx.lineTo(-21,-270);ctx.lineTo(-54,-292);ctx.closePath();ctx.fill();
+// shaded ridge
+ctx.strokeStyle='#76869b99';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-45,-359);ctx.quadraticCurveTo(-18,-322,-21,-270);ctx.moveTo(37,-365);ctx.quadraticCurveTo(22,-331,42,-279);ctx.stroke();ctx.restore()}
+function drawBackground(){
+const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#f3aabb');sky.addColorStop(.38,'#f6c2c1');sky.addColorStop(.69,'#f7d8c6');sky.addColorStop(1,'#c5d6bd');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+// sun and soft haze
+const sx=W*.78,sy=H*.135,rad=Math.min(W,H)*.057;let rg=ctx.createRadialGradient(sx,sy,rad*.15,sx,sy,rad*2.7);rg.addColorStop(0,'#fff9e8ba');rg.addColorStop(.35,'#fff4d45a');rg.addColorStop(1,'#fff4d400');ctx.fillStyle=rg;ctx.fillRect(sx-rad*3,sy-rad*3,rad*6,rad*6);ctx.fillStyle='#fff4d8';ctx.beginPath();ctx.arc(sx,sy,rad*.58,0,Math.PI*2);ctx.fill();
+// high clouds
+for(let i=0;i<5;i++){const x=((i*.27*W+world*.008)%(W+200))-100,y=H*(.12+(i%3)*.06);ctx.fillStyle='#fff4ee35';ctx.beginPath();ctx.ellipse(x,y,55+i%2*28,8,0,0,Math.PI*2);ctx.fill()}
+drawMountain(W*.50,horizon+24,Math.min(W/1000,H/700)*.62);
+// layered hills
+polygon([[0,horizon+41],[W*.12,horizon+7],[W*.25,horizon+42],[W*.39,horizon+11],[W*.56,horizon+50],[W*.74,horizon+12],[W*.89,horizon+45],[W,horizon+14],[W,H],[0,H]],'#9aa98e');
+polygon([[0,horizon+65],[W*.16,horizon+29],[W*.32,horizon+68],[W*.49,horizon+34],[W*.7,horizon+73],[W*.84,horizon+32],[W,horizon+58],[W,H],[0,H]],'#829783');
+// foothills soft fog band
+const fog=ctx.createLinearGradient(0,horizon+22,0,horizon+110);fog.addColorStop(0,'#f4dbd09c');fog.addColorStop(1,'#d5d9c000');ctx.fillStyle=fog;ctx.fillRect(0,horizon,W,horizon+110);
+}
+function drawRoad(){
+// grassy shoulders, fill lower frame
+ctx.fillStyle='#84977d';ctx.fillRect(0,horizon,W,H-horizon);
+// broad roadside fields
+for(let i=0;i<26;i++){let u=(i/26);const p=roadPoint(u);const prev=roadPoint(Math.max(0,u-.04));let stripe= ((Math.floor(world/60)+i)%2)?'#84977d':'#899b80';ctx.fillStyle=stripe;ctx.fillRect(0,p.y,W,Math.max(1,prev.y-p.y+2))}
+// road surface gradient
+const top=roadPoint(0),bot=roadPoint(1);const road=ctx.createLinearGradient(0,horizon,0,H);road.addColorStop(0,'#777984');road.addColorStop(.5,'#505663');road.addColorStop(1,'#343b47');
+polygon([[top.x-top.half,top.y],[top.x+top.half,top.y],[bot.x+bot.half,bot.y],[bot.x-bot.half,bot.y]],road);
+// outside shoulder edge and guardrails
+for(const side of [-1,1]){
+  const pts=[];for(let i=0;i<=24;i++){let u=i/24,p=roadPoint(u);pts.push([p.x+side*(p.half+2),p.y])}ctx.beginPath();ctx.moveTo(...pts[0]);pts.slice(1).forEach(p=>ctx.lineTo(...p));ctx.strokeStyle='#f8e6d6';ctx.lineWidth=Math.max(1,W*.002);ctx.stroke();
+  const rail=[];for(let i=0;i<=24;i++){let u=i/24,p=roadPoint(u);rail.push([p.x+side*(p.half+8+u*5),p.y-u*18])}ctx.beginPath();ctx.moveTo(...rail[0]);rail.slice(1).forEach(p=>ctx.lineTo(...p));ctx.strokeStyle='#e7e1d3';ctx.lineWidth=Math.max(1,Math.pow(.3+uSafe(rail.length),1)*2);ctx.stroke();
+}
+// subtle asphalt grain lane paint
+for(let i=0;i<75;i++){let u=((i*.137+world*.00013)%1);if(u<.02)continue;let p=roadPoint(u);let x=p.x+Math.sin(i*12.3)*p.half*.75;ctx.fillStyle=i%3?'#ffffff0a':'#171c2609';ctx.fillRect(x,p.y,Math.max(.7,u*1.6),Math.max(.6,u*2.6))}
+// center broken line, dash spacing scroll
+const dashSpan=112;for(let d=0;d<1200;d+=dashSpan){let phase=(d+world*.68)%1200, u=1-phase/1200;if(u<0||u>1)continue;let u2=Math.max(0,u-.038);let a=roadPoint(u),b=roadPoint(u2);polygon([[a.x-a.half*.008,a.y],[a.x+a.half*.008,a.y],[b.x+b.half*.008,b.y],[b.x-b.half*.008,b.y]],'#fff3dcbb')}
+// scenic roadside dashed reflector boards at intervals
+for(let d=0;d<1100;d+=155){let phase=(d+world*.58)%1100,u=1-phase/1100;if(u<=.015)continue;let p=roadPoint(u);for(const side of [-1,1]){const x=p.x+side*(p.half+10*u+4),y=p.y;ctx.fillStyle='#efe4cf';ctx.fillRect(x-1*u,y-9*u,2*u,9*u);ctx.fillStyle='#f18ba0';ctx.fillRect(x-3*u,y-10*u,6*u,2.4*u)}}
+}
+function uSafe(n){return Math.min(1,n/40)}
+function drawTree(x,y,s,variant=0){if(s<.015)return;ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+// shadow
+ctx.fillStyle='#25333c30';ctx.beginPath();ctx.ellipse(0,0,20,5,0,0,Math.PI*2);ctx.fill();
+// trunk
+ctx.strokeStyle='#76544c';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(variant?2:-2,-76);ctx.moveTo(0,-28);ctx.lineTo(-19,-54);ctx.moveTo(0,-38);ctx.lineTo(20,-64);ctx.moveTo(-1,-51);ctx.lineTo(-29,-73);ctx.stroke();
+const clusters=[[-22,-72,17],[-2,-91,20],[21,-77,18],[1,-62,21],[-34,-57,12],[37,-60,12],[-12,-108,13],[15,-103,14]];
+for(let i=0;i<clusters.length;i++){const [cx,cy,r]=clusters[i];ctx.fillStyle=['#ee8fa8','#f4a8ba','#f7bac4','#df7896','#ffd0d0'][((i+variant)%5)];ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff2e889';ctx.beginPath();ctx.arc(cx-r*.27,cy-r*.28,r*.34,0,Math.PI*2);ctx.fill()}
+ctx.restore()}
+const trees=[];
+for(let i=0;i<34;i++){trees.push({d:i*39+rand(0,36),side:-1,v:i%4});trees.push({d:i*39+rand(0,36),side:1,v:(i+2)%4})}
+function drawTrees(){const visible=[];for(const t of trees){let d=(t.d-world%1326+1326)%1326;if(d>1100||d<8)continue;visible.push({t,d})}visible.sort((a,b)=>b.d-a.d);for(const {t,d} of visible){let u=1-d/1100,p=roadPoint(u);const scale=.12+u*1.1;const x=p.x+t.side*(p.half+27+u*105);drawTree(x,p.y+5*scale,scale,t.v)}}
+function drawTraffic(){const sorted=[...traffic].sort((a,b)=>b.z-a.z);for(const car of sorted){if(car.z<0||car.z>1050)continue;const u=1-car.z/1050,p=roadPoint(u),x=p.x+car.lane*p.half*.68,scale=.12+u*.88,y=p.y;drawOpponent(x,y,scale,car.color)}}
+function drawOpponent(x,y,s,color){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle='#11192766';ctx.beginPath();ctx.ellipse(0,-1,39,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#10151d';ctx.fillRect(-32,-31,8,23);ctx.fillRect(24,-31,8,23);ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-36,-18);ctx.lineTo(-29,-39);ctx.quadraticCurveTo(-24,-48,-11,-49);ctx.lineTo(15,-49);ctx.quadraticCurveTo(29,-47,34,-28);ctx.lineTo(38,-17);ctx.quadraticCurveTo(36,-10,0,-10);ctx.quadraticCurveTo(-37,-10,-36,-18);ctx.fill();ctx.fillStyle='#344657';ctx.beginPath();ctx.moveTo(-22,-39);ctx.quadraticCurveTo(-18,-45,-10,-45);ctx.lineTo(12,-45);ctx.quadraticCurveTo(22,-43,26,-32);ctx.lineTo(-27,-32);ctx.fill();ctx.fillStyle='#ff7779';ctx.fillRect(-29,-24,8,5);ctx.fillRect(21,-24,8,5);ctx.fillStyle='#ffffff45';ctx.fillRect(-24,-38,30,2);ctx.restore()}
+function drawPlayer(){const p=roadPoint(1),x=p.x+player*p.half*.76,y=H*.9+Math.sin(elapsed*18)*(speed/300)*2;ctx.save();ctx.translate(x,y);ctx.rotate(clamp(player*.10,-.1,.1));
+// shadow
+ctx.fillStyle='#141b2580';ctx.beginPath();ctx.ellipse(0,3,68,17,0,0,Math.PI*2);ctx.fill();
+// tires
+ctx.fillStyle='#141820';ctx.beginPath();ctx.roundRect(-55,-47,16,43,5);ctx.roundRect(39,-47,16,43,5);ctx.roundRect(-49,-9,14,10,4);ctx.roundRect(35,-9,14,10,4);ctx.fill();
+// rear body
+const body=ctx.createLinearGradient(0,-69,0,4);body.addColorStop(0,'#ffb1b1');body.addColorStop(.22,'#ed5268');body.addColorStop(.64,'#bd2f4d');body.addColorStop(1,'#76293f');ctx.fillStyle=body;ctx.beginPath();ctx.moveTo(-50,-45);ctx.quadraticCurveTo(-48,-65,-29,-69);ctx.lineTo(26,-69);ctx.quadraticCurveTo(49,-65,53,-44);ctx.lineTo(61,-22);ctx.quadraticCurveTo(60,-9,0,-7);ctx.quadraticCurveTo(-60,-9,-61,-22);ctx.closePath();ctx.fill();
+// rear glass
+const glass=ctx.createLinearGradient(0,-66,0,-42);glass.addColorStop(0,'#263c4b');glass.addColorStop(1,'#68808a');ctx.fillStyle=glass;ctx.beginPath();ctx.moveTo(-30,-63);ctx.quadraticCurveTo(-23,-68,22,-65);ctx.quadraticCurveTo(34,-61,38,-46);ctx.lineTo(-39,-46);ctx.closePath();ctx.fill();ctx.strokeStyle='#ffffff72';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-28,-62);ctx.lineTo(20,-62);ctx.stroke();
+// spoiler and lights
+ctx.fillStyle='#512738';ctx.fillRect(-48,-47,96,4);ctx.fillStyle='#ffb3a5';ctx.fillRect(-47,-39,19,6);ctx.fillRect(28,-39,19,6);ctx.fillStyle='#ffedef';ctx.fillRect(-44,-38,8,3);ctx.fillRect(36,-38,8,3);ctx.fillStyle='#dfb57f';ctx.fillRect(-7,-17,14,7);ctx.fillStyle='#ffffff42';ctx.beginPath();ctx.moveTo(-45,-48);ctx.lineTo(-28,-65);ctx.strokeStyle='#ffc5bd';ctx.lineWidth=2;ctx.stroke();
+ctx.restore()}
+function drawScenery(){drawBackground();drawRoad();drawTrees();drawTraffic();if(mode!=='menu')drawPlayer();if(shake>0){ctx.fillStyle=`rgba(255,255,255,${shake*.06})`;ctx.fillRect(0,0,W,H)}}
+function spawnTraffic(){const colors=['#4b6476','#e8bd78','#747a86','#39736c','#d1d1cb'];traffic.push({z:rand(850,1250),lane:rand(-.8,.8),color:colors[Math.floor(rand(0,colors.length))],passed:false})}
+function setMode(next){mode=next;if(next==='playing')$('overlay').classList.add('hidden');else $('overlay').classList.remove('hidden')}
+function startGame(){world=0;player=0;speed=70;score=0;elapsed=0;traffic=[];for(let i=0;i<4;i++)spawnTraffic();$('eyebrow').textContent='A springtime drive';$('title').innerHTML='SAKURA<br><span>RUN</span>';$('description').textContent='The mountain is calling. Chase the sunrise through a ribbon of cherry blossoms, with Mount Fuji on the horizon.';$('features').style.display='flex';$('start').textContent='START YOUR DRIVE  →';$('fineprint').textContent='ARROWS / WASD TO DRIVE · AVOID CARS · FIND YOUR FLOW';setMode('playing');last=performance.now();beep(540,.07)}
+function finish(){if(mode!=='playing')return;setMode('over');$('eyebrow').textContent='The road goes on';$('title').innerHTML='NICE<br><span>DRIVE</span>';$('description').textContent=`You cruised ${score.toFixed(1)} km through the blossoms. The view from here is pretty good.`;$('features').style.display='none';$('start').textContent='DRIVE AGAIN  ↻';$('fineprint').textContent='YOUR NEXT RUN STARTS AT THE TOP OF THE PASS';}
+function beep(freq,duration){if(mute)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=freq;g.gain.setValueAtTime(.035,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch{}}
+function update(dt){if(mode!=='playing')return;elapsed+=dt;const accelerating=keys.gas||(!keys.brake&&speed<145);if(accelerating)speed+=55*dt;if(keys.brake)speed-=105*dt;speed-=speed*(keys.brake?.16:.035)*dt;speed=clamp(speed,0,230);
+const steer=(keys.right?1:0)-(keys.left?1:0);player+=steer*dt*(.65+speed/180);player-=curveAt(0)*speed*dt*.36;player=clamp(player,-1.34,1.34);
+if(Math.abs(player)>1.02){speed=Math.max(45,speed-72*dt);if(Math.random()<dt*2)beep(150,.05)}
+const travel=speed*dt*1.35;world+=travel;score+=travel/1000;for(const car of traffic){car.z-=travel;if(!car.passed&&car.z<0){car.passed=true;score+=.045;if(Math.abs(player-car.lane)<.28){score+=.015}}if(car.z<34&&car.z>0&&Math.abs(player-car.lane)<.25){car.z=-15;speed=Math.max(38,speed*.5);shake=5;beep(110,.22);$('flash').classList.remove('hit');void $('flash').offsetWidth;$('flash').classList.add('hit')}}traffic=traffic.filter(c=>c.z>-60);if(traffic.length<5&&Math.random()<dt*.55)spawnTraffic();shake=Math.max(0,shake-dt*18);
+$('speed').textContent=String(Math.round(speed)).padStart(3,'0');$('distance').textContent=score.toFixed(1);if(score>=25)finish()}
+function frame(now){const dt=Math.min(.04,(now-last)/1000||0);last=now;update(dt);drawScenery();requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+function keyChange(e,down){let k=e.key.toLowerCase(),name=k==='arrowleft'||k==='a'?'left':k==='arrowright'||k==='d'?'right':k==='arrowup'||k==='w'?'gas':k==='arrowdown'||k==='s'?'brake':null;if(name){keys[name]=down;e.preventDefault()}if(down&&(k==='enter'||k===' ')){if(mode==='paused'){setMode('playing');last=performance.now()}else if(mode!=='playing')startGame();e.preventDefault()}if(down&&k==='escape'&&mode==='playing'){setMode('paused');$('eyebrow').textContent='Take a breather';$('title').innerHTML='PAUSE<br><span>BREAK</span>';$('description').textContent='The sakura will still be here when you’re ready.';$('features').style.display='none';$('start').textContent='KEEP DRIVING  →';$('fineprint').textContent='PRESS ENTER TO GET BACK ON THE ROAD'}}
+addEventListener('keydown',e=>keyChange(e,true));addEventListener('keyup',e=>keyChange(e,false));addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));$('start').addEventListener('click',()=>{if(mode==='paused'){setMode('playing');last=performance.now()}else startGame()});$('sound').addEventListener('click',()=>{mute=!mute;$('sound').textContent=mute?'♪̸':'♫';if(!mute)beep(660,.1)});
+for(const btn of document.querySelectorAll('.touch-btn')){const k=btn.dataset.key==='gas'?'gas':btn.dataset.key;const set=(v,e)=>{keys[k]=v;btn.classList.toggle('down',v);if(e)e.preventDefault()};btn.addEventListener('pointerdown',e=>{btn.setPointerCapture(e.pointerId);set(true,e)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>btn.addEventListener(ev,e=>set(false,e)))}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#080d12">
+<title>LAST TRAIN — A survival story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"></div>
+<div class="vignette"></div><div class="grain"></div><div class="scan"></div>
+<header class="topbar"><div class="brand"><span class="brandmark">L<span>·</span>T</span><div><b>LAST TRAIN</b><small>AFTER THE FALL</small></div></div><div class="chapter"><span class="live-dot"></span> CHAPTER 01 <i>/</i> THE LAST STOP</div><div class="top-right"><div class="weather"><span id="weather-icon">☁</span><span id="weather-label">NIGHT RAIN</span></div><button class="icon-button" id="sound-toggle" aria-label="Toggle sound">♫</button><button class="icon-button" id="pause-button" aria-label="Pause">Ⅱ</button></div></header>
+<main class="hud">
+<section class="mission-card"><div class="eyebrow"><span class="eyebrow-line"></span> CURRENT OBJECTIVE</div><h1 id="mission-title">THE PLATFORM</h1><p id="mission-copy">The last train stopped here. Find a way out.</p><div class="objective-row"><span class="objective-icon">◇</span><span id="objective-text">Scavenge supplies <b>0 / 3</b></span><span class="objective-distance" id="distance">—</span></div><div class="mission-progress"><i id="mission-progress"></i></div></section>
+<div class="location"><span class="location-mark">⌖</span><div><b id="location-name">ASHFORD CENTRAL</b><small id="location-sub">PLATFORM 04 · 38M BELOW</small></div></div>
+<section class="status"><div class="status-line"><span>CONDITION</span><span id="health-value">100%</span></div><div class="bar health"><i id="health-bar"></i></div><div class="status-line second"><span>STAMINA</span><span id="stamina-value">100%</span></div><div class="bar stamina"><i id="stamina-bar"></i></div><div class="status-bottom"><span>◉ <b id="kills">00</b> ELIMINATED</span><span id="clock">02:17 AM</span></div></section>
+<div class="weapon"><div class="weapon-copy"><div class="eyebrow">FIELD ISSUE <span class="weapon-rarity">UNCOMMON</span></div><b id="weapon-name">VIGIL .45</b><small>SEMI-AUTOMATIC · 9MM</small></div><div class="ammo"><b id="ammo-current">12</b><span>/</span><small id="ammo-reserve">048</small></div><div class="weapon-icon">╱╲<br>━╋━</div></div>
+<div class="interact-hint" id="interact-hint"><kbd>E</kbd><span>SEARCH SUPPLY CASE</span></div>
+<div class="toast" id="toast"></div>
+<div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+<section class="objective-toast" id="objective-toast"><span>NEW OBJECTIVE</span><b>Get out of the station</b></section>
+</main>
+<div class="intro" id="intro"><div class="intro-panel"><div class="intro-kicker"><span class="live-dot"></span> A NARRATIVE SURVIVAL EXPERIENCE</div><h2>THE CITY<br><em>WENT QUIET.</em></h2><p>Last train in. No way out. Make it to morning.</p><div class="intro-rule"></div><div class="intro-meta"><span>ASHFORD, 2041</span><span>DAY 01 — 02:17 AM</span></div><button id="start-button" class="primary-button"><span>ENTER THE STATION</span><b>↗</b></button><div class="controls-note">W A S D <span>MOVE</span> &nbsp;·&nbsp; MOUSE <span>LOOK</span> &nbsp;·&nbsp; LMB <span>FIRE</span> &nbsp;·&nbsp; E <span>INTERACT</span></div></div></div>
+<div class="pause-screen" id="pause-screen"><div class="pause-content"><span class="eyebrow">ASHFORD CENTRAL · NIGHT 01</span><h2>TAKE A<br><em>BREATHER.</em></h2><p>The city isn't going anywhere.</p><button id="resume-button" class="primary-button"><span>BACK TO SURVIVAL</span><b>↗</b></button><button id="restart-button" class="text-button">RESTART CHAPTER</button></div></div>
+<div class="death-screen hidden" id="death-screen"><div class="pause-content"><span class="eyebrow">SIGNAL LOST</span><h2>THE NIGHT<br><em>WON.</em></h2><p id="death-copy">You made it further than most.</p><button id="retry-button" class="primary-button"><span>TRY AGAIN</span><b>↗</b></button></div></div>
+<div class="mobile-controls"><div class="move-pad"><div class="pad-ring"><i id="move-knob"></i></div></div><div class="mobile-actions"><button id="mobile-reload">↻</button><button id="mobile-fire">FIRE</button><button id="mobile-use">USE</button></div><div class="look-pad" id="look-pad"></div></div>
+<div class="inventory-modal" id="inventory-modal"><div class="inventory-head"><div><span class="eyebrow">FIELD KIT · ASHFORD</span><h2>YOUR <em>PACK.</em></h2></div><button class="close-button" id="inventory-close">×</button></div><div class="inventory-grid" id="inventory-grid"></div><div class="inventory-footer"><span>CAPACITY</span><div class="capacity-bar"><i></i></div><b id="capacity-label">04 / 12 SLOTS</b></div><p class="inventory-help">Press <kbd>TAB</kbd> to close · Resources are automatically picked up</p></div>
+<div class="market-modal" id="market-modal"><div class="inventory-head"><div><span class="eyebrow">SAFE EXCHANGE · ASHFORD</span><h2>THE <em>TRADER.</em></h2></div><button class="close-button" id="market-close">×</button></div><p class="market-desc">A note pinned to the shutter: <i>“Leave what you can. Take what you need. Don't ask who's on the other side.”</i></p><div class="trade-row"><div><b>FIELD DRESSING</b><small>Restores 35 condition</small></div><span>2 SCRAP</span><button data-trade="medkit">TRADE ↗</button></div><div class="trade-row"><div><b>9MM AMMUNITION</b><small>+12 rounds</small></div><span>1 SCRAP</span><button data-trade="ammo">TRADE ↗</button></div><div class="trade-row"><div><b>STRONG COFFEE</b><small>Restores your stamina</small></div><span>1 SCRAP</span><button data-trade="coffee">TRADE ↗</button></div><div class="market-wallet">YOUR WALLET <b>▧ <span id="scrap-count">0</span> SCRAP</b></div></div>
+<div class="mobile-inventory"><button id="mobile-bag">▤ PACK</button><button id="mobile-pause">Ⅱ</button></div>
+<script type="module" src="game.js"></script>
+</body></html>
